@@ -2,9 +2,11 @@ import { useEffect } from "react";
 
 const Search = ({}) => {
     // for use in searching the API 
+    const [seriesName,setSeriesName] = useState(null)
     const [seriesId,setSeriesId] = useState()
     const [seasonNumber,setSeasonNumber] = useState()
     const [episodeNumber,setEpisodeNumber] = useState()
+    const [movieName,setMovieName] = useState()
     const [movieId,setMovieId] = useState()
     // API data storage
     const [episodeDetails,setEpisodeDetails] = useState()
@@ -22,7 +24,7 @@ const Search = ({}) => {
     const [movieTags,setMovieTags] = useState()
     const [similarMovies,setSimilarMovies] = useState()
     // toggles
-    const [isMovie,setIsMovie] = useState(false);
+
     const [showReviews,setShowReviews] = useState(false)
     
 
@@ -34,6 +36,7 @@ const Search = ({}) => {
         }
     };
     const links = {
+        tvSearch:`https://api.themoviedb.org/3/search/tv?query=${seriesName}&include_adult=true&language=en-US&page=1`,
         tvEpisodeDetails:`https://api.themoviedb.org/3/tv/${seriesId}/season/${seasonNumber}/episode/${episodeNumber}`,
         tvEpisodeStills:`https://api.themoviedb.org/3/tv/${seriesId}/season/${seasonNumber}/episode/${episodeNumber}/images`,
         tvSeasonDetails:`https://api.themoviedb.org/3/tv/${seriesId}/season/${seasonNumber}`,
@@ -43,6 +46,7 @@ const Search = ({}) => {
         tvSeriesTags:`https://api.themoviedb.org/3/tv/${seriesId}/keywords`,
         tvSeriesReviews:`https://api.themoviedb.org/3/tv/${seriesId}/reviews`,
         tvStreamingPlatforms:`https://api.themoviedb.org/3/tv/${seriesId}/watch/providers`,
+        movieSearch:`https://api.themoviedb.org/3/search/movie?${movieName}&include_adult=false&language=en-US&page=1`,
         movieDetails: `https://api.themoviedb.org/3/tv/${seriesId}/watch/providers`,
         movieStills: `https://api.themoviedb.org/3/movie/${movieId}/images`,
         movieTags: `https://api.themoviedb.org/3/movie/${movieId}/keywords`,
