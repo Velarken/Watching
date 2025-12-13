@@ -1,28 +1,28 @@
 import { useState } from "react";
 const SearchBar = () => {
-    const [isMovie,setIsMovie] = useState(false);
+    const [isMovie,setIsMovie] = useState(null);
+    const [searchEpisode,setSearchEpisode] = useState()
 
-    const handleToggle= () => setIsMovie(!isMovie);
+    const handleToggle= (state) => setIsMovie(state);
 
     return (
         <>
-            <div className="choiceButtons" onClick={handleToggle}>
-                <button>TV</button>
-                <button>Movies</button>
+            <div className="choiceButtons">
+                <div className="main-buttons">
+                    <button onClick={() => handleToggle(false)}>TV</button>
+                    <button onClick={() => handleToggle(true)}>Movies</button>
+                </div>
+                <div className="sub-buttons">
+                    {isMovie 
+                        ?  <input type='text' placeholder='Movie Name' />
+                        :  <input type="text" placeholder="Series Name" /> 
+                    }
+                </div>
             </div>
 
-            <form>
-                {!isMovie 
-                ? (
-                    <form>
-                        <p>Its TV!</p>
-                    </form>
-                ) : (
-                    <form>
-                        <p>Its a Movie!</p>
-                    </form>
-                ) }
-            </form>
+            <div className="inputs">
+                
+            </div>
         </>
     )
 }
