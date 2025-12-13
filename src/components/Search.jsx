@@ -21,8 +21,8 @@ const Search = ({}) => {
     const [movieReviews,setMovieReviews] = useState()
     const [movieTags,setMovieTags] = useState()
     const [similarMovies,setSimilarMovies] = useState()
-    // 
-    const [isTv,setIsTv] = useState(false);
+    // toggles
+    const [isMovie,setIsMovie] = useState(false);
     const [showReviews,setShowReviews] = useState(false)
     
 
@@ -51,9 +51,9 @@ const Search = ({}) => {
 
     }
     useEffect(() => {
-        const fetchData = () => {
+        const fetchData = async () => {
             try {
-                fetch(links, options)
+                await fetch(links, options)
                     .then(res => res.json())
                     .then(res => {
                         // store data to state depending on link chosen
